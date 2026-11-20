@@ -244,7 +244,7 @@ document.getElementById('submit').addEventListener('click', function() {
   formData.append('source', source);
   formData.append('amount', amount);
 
-  fetch('add-contribution.php', { method: 'POST', body: formData })
+  fetch('add-contribution.php', { method: 'POST', body: new URLSearchParams(formData) })
     .then(res => res.json())
     .then(data => {
       if (data.success) {

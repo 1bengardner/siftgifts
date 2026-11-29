@@ -121,6 +121,7 @@ abstract class NotificationText
   const UnreserveSuccess = "Unreserved. Refresh the page to see.";
   const GiftReservationModified = "Oops! Somebody updated this gift's reservation status. Please refresh the page.";
   const User1TicketCreated = "Created a new lottery and ticket for User 1.";
+  const MissingDrawDate = "Please choose a lottery draw date.";
 }
 class Notification
 {

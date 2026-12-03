@@ -28,7 +28,7 @@ if ($wishlist->owner !== $_SESSION["id"]) {
   <body>
     <?php include 'header.php'; ?>
     <form id="request-form" enctype="multipart/form-data" onsubmit="request()">
-      <h2>Add to <?php echo htmlentities($wishlist->name); ?> wishlist</h2>
+      <h2>Add to <?php echo htmlentities($wishlist->name); ?></h2>
       <div>
         <input id="name" type="name" placeholder="Gift name" maxlength="255" required />
       </div>

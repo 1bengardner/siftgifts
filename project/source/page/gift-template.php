@@ -3,11 +3,12 @@ if (!isset($gift)) {
   echo "how did u find me";
   exit;
 }
+require_once '../util/db_enums.php';
 ?>
-<div class="widget gift-widget focused<?php if ($gift->mode === 'external registry') { echo ' external-registry'; } else if ($gift->reserved) { echo ' reserved'; } ?>">
+<div class="widget gift-widget focused<?php if ($gift->mode === DbEnum\GiftMode::ExternalRegistry) { echo ' external-registry'; } else if ($gift->reserved) { echo ' reserved'; } ?>">
   <div class="notification-box"></div>
   <div>
-    <?php if ($gift->mode !== 'external registry') { ?>
+    <?php if ($gift->mode !== DbEnum\GiftMode::ExternalRegistry) { ?>
     <div class="right no-wrap">
       <?php $var = $gift->id; ?>
       <input id="<?php echo $var; ?>" type="button" onclick="reserve(this.id, '<?php echo htmlentities(addslashes($gift->name)); ?>');" <?php if ($gift->reserved) echo 'disabled' ?> value="Reserve<?php if ($gift->reserved) echo 'd' ?>" />

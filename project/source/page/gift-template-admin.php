@@ -3,8 +3,9 @@ if (!isset($gift)) {
   echo "how did u find me";
   exit;
 }
+require_once '../util/db_enums.php';
 ?>
-<div class="widget gift-widget focused<?php if ($gift->mode === 'external registry') { echo ' external-registry'; } ?>">
+<div class="widget gift-widget focused<?php if ($gift->mode === DbEnum\GiftMode::ExternalRegistry) { echo ' external-registry'; } ?>">
   <div class="notification-box"></div>
   <form action="/edit?return-to=<?php echo rawurlencode($_SERVER['REQUEST_URI']); ?>" method="post" style="margin: 0;">
     <input type="hidden" name="gift" value="<?php echo $gift->id; ?>" />
@@ -12,7 +13,7 @@ if (!isset($gift)) {
   </form>
   <div>
     <div class="right no-wrap">
-      <?php if ($gift->mode !== 'external registry') { ?>
+      <?php if ($gift->mode !== DbEnum\GiftMode::ExternalRegistry) { ?>
       <span class="admin-reserve" display-when-toggled="inline-block">
         <input style="margin-right: 0;" gift="<?php echo $gift->id; ?>" id="reserve-<?php echo $gift->id; ?>" type="checkbox" onclick="adminReserve(this, '<?php echo htmlentities(addslashes($gift->name)); ?>');" <?php if ($gift->reserved) echo 'checked' ?> />
         <label for="reserve-<?php echo $gift->id; ?>">Reserve<?php if ($gift->reserved) echo 'd' ?></label>

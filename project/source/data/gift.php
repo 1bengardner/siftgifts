@@ -11,6 +11,7 @@ class Gift
   private $user;
   public $mode;
   public $price;
+  public $priority;
   
 
   public function __construct($assoc)
@@ -25,6 +26,7 @@ class Gift
     $this->user = $assoc['user'];
     $this->mode = $assoc['mode'];
     $this->price = $assoc['price'];
+    $this->priority = $assoc['priority'];
   }
   
   public static function get_from_id($id)

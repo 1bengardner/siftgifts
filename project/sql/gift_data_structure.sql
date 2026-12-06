@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Sep 11, 2026 at 02:15 PM
+-- Generation Time: Dec 06, 2026 at 02:41 PM
 -- Server version: 10.4.11-MariaDB
 -- PHP Version: 7.3.18
 
@@ -25,10 +25,10 @@ DELIMITER $$
 --
 -- Procedures
 --
-CREATE DEFINER=`root`@`localhost` PROCEDURE `add_gift` (IN `name` VARCHAR(255), IN `url` VARCHAR(255), IN `price` DECIMAL(10,2), IN `comments` TEXT, IN `mode` ENUM('normal','external registry'), IN `user` INT)  NO SQL
+CREATE DEFINER=`root`@`localhost` PROCEDURE `add_gift` (IN `name` VARCHAR(255), IN `url` VARCHAR(255), IN `price` DECIMAL(10,2), IN `comments` TEXT, IN `mode` ENUM('normal','external registry'), IN `priority` INT, IN `user` INT)  NO SQL
 BEGIN
-INSERT INTO gift (name, url, price, notes, mode, user)
-VALUES (TRIM(name), url, price, TRIM(comments), mode, user);
+INSERT INTO gift (name, url, price, notes, mode, priority, user)
+VALUES (TRIM(name), url, price, TRIM(comments), mode, priority, user);
 END$$
 
 CREATE DEFINER=`root`@`localhost` PROCEDURE `add_message_email` (IN `user` INT)  NO SQL
@@ -37,10 +37,10 @@ REPLACE INTO message_email(user)
 VALUES (user);
 END$$
 
-CREATE DEFINER=`root`@`localhost` PROCEDURE `add_private_gift` (IN `name` VARCHAR(255), IN `url` VARCHAR(255), IN `price` DECIMAL(10,2), IN `comments` TEXT, IN `mode` ENUM('normal','external registry'), IN `user` INT, IN `wishlist` INT)  NO SQL
+CREATE DEFINER=`root`@`localhost` PROCEDURE `add_private_gift` (IN `name` VARCHAR(255), IN `url` VARCHAR(255), IN `price` DECIMAL(10,2), IN `comments` TEXT, IN `mode` ENUM('normal','external registry'), IN `priority` INT, IN `user` INT, IN `wishlist` INT)  NO SQL
 BEGIN
-INSERT INTO gift (name, url, price, notes, mode, user, wishlist)
-VALUES (TRIM(name), url, price, TRIM(comments), mode, user, wishlist);
+INSERT INTO gift (name, url, price, notes, mode, priority, user, wishlist)
+VALUES (TRIM(name), url, price, TRIM(comments), mode, priority, user, wishlist);
 END$$
 
 CREATE DEFINER=`root`@`localhost` PROCEDURE `add_reset_code` (IN `email` VARCHAR(320), IN `code` VARCHAR(255))  NO SQL
@@ -55,9 +55,9 @@ REPLACE INTO verification_code(email, code)
 VALUES (email, code);
 END$$
 
-CREATE DEFINER=`root`@`localhost` PROCEDURE `edit_gift` (IN `id` INT, IN `name` VARCHAR(255), IN `url` VARCHAR(255), IN `price` DECIMAL(10,2), IN `comments` TEXT, IN `mode` ENUM('normal','external registry'), IN `user` INT)  NO SQL
+CREATE DEFINER=`root`@`localhost` PROCEDURE `edit_gift` (IN `id` INT, IN `name` VARCHAR(255), IN `url` VARCHAR(255), IN `price` DECIMAL(10,2), IN `comments` TEXT, IN `mode` ENUM('normal','external registry'), IN `priority` INT, IN `user` INT)  NO SQL
 UPDATE gift
-SET `name` = name, `url` = url, notes = comments, `price` = price, `mode` = mode
+SET `name` = name, `url` = url, notes = comments, `price` = price, `mode` = mode, `priority` = priority
 WHERE gift.id=id AND gift.user=user$$
 
 CREATE DEFINER=`root`@`localhost` PROCEDURE `get_conversations` (IN `id` INT)  NO SQL
@@ -226,6 +226,7 @@ CREATE TABLE IF NOT EXISTS `gift` (
   `reserver` int(11) DEFAULT NULL,
   `wishlist` int(11) DEFAULT NULL,
   `mode` enum('normal','external registry') NOT NULL DEFAULT 'normal',
+  `priority` int(11) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   KEY `fk-gift-user` (`user`),
   KEY `fk-gift-reserver` (`reserver`),

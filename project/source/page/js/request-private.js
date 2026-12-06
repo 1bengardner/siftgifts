@@ -19,6 +19,7 @@ function request() {
     "wishlist",
   ];
   var params = valueKeys.map(x => x + "=" + encodeURIComponent(document.getElementById(x).value)).join('&');
+  params += "&most-wanted=" + (document.getElementById("most-wanted").checked ? "1" : "0");
   params += "&unreservable=" + (document.getElementById("unreservable").checked ? "1" : "0");
   rq.send(params);
 }

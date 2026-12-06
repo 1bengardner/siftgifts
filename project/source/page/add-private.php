@@ -43,6 +43,9 @@ if ($wishlist->owner !== $_SESSION["id"]) {
         <textarea id="comments" class="comments" placeholder="Additional comments?" maxlength="255"></textarea>
       </div>
       <div>
+        <input id="most-wanted" type="checkbox" /><label for="most-wanted">Most wanted?</label>
+      </div>
+      <div>
         <input id="unreservable" type="checkbox" /><label for="unreservable">Unreservable?</label>
       </div>
       <div class="unreservable-info">
@@ -55,7 +58,7 @@ if ($wishlist->owner !== $_SESSION["id"]) {
       </div>
       <?php include 'notification-box.php'; ?>
       <div class="links-section">
-        <a class="link" href="private-wishlist/<?php echo rawurlencode($wishlist->short_name); ?>">⬅️ Return to <?php echo htmlentities($wishlist->name); ?> wishlist</a>
+        <a class="link" href="private-wishlist/<?php echo rawurlencode($wishlist->short_name); ?>">⬅️ Return to <?php echo htmlentities($wishlist->name); ?></a>
       </div>
     </form>
   </body>

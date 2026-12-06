@@ -3,7 +3,7 @@ require_once '../util/utilities.php';
 require_once '../data/gift.php';
 
 // Get user gifts from db
-$stmt = "SELECT * FROM gift WHERE user=? AND active=1 AND wishlist IS NULL ORDER BY (mode = ?) DESC, reserved ASC, id DESC";
+$stmt = "SELECT * FROM gift WHERE user=? AND active=1 AND wishlist IS NULL ORDER BY (mode = ?) DESC, reserved ASC, priority DESC, id DESC";
 require_once '../util/db_enums.php';
 $res = Database::run_statement(Database::get_connection(), $stmt, [$_GET['user'], DbEnum\GiftMode::ExternalRegistry]);
 $gifts = $res->fetch_all(MYSQLI_ASSOC);

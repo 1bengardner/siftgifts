@@ -30,7 +30,7 @@
       } else {
       ?>
       <input name="id" type="hidden" value="<?php echo $gift->id; ?>" />
-      <h2>Editing: <em id="name-heading"><?php echo htmlentities($gift->name); ?></em></h2>
+      <h2>Editing <em id="name-heading"><?php echo htmlentities($gift->name); ?></em></h2>
       <div>
         <input name="name" type="name" placeholder="Gift name" maxlength="255" value="<?php echo htmlentities($gift->name); ?>" required />
       </div>
@@ -43,6 +43,14 @@
       </div>
       <div>
         <textarea name="comments" class="comments" placeholder="Additional comments?" maxlength="255"><?php echo $gift->notes; ?></textarea>
+      </div>
+      <div>
+        <input id="most-wanted" name="most-wanted" type="checkbox"
+        <?php
+          require_once '../util/db_enums.php';
+          if ($gift->priority > 0) echo 'checked';
+        ?>
+        ><label for="most-wanted">Most wanted?</label>
       </div>
       <div>
         <input id="unreservable" name="unreservable" type="checkbox"

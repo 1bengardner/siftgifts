@@ -21,6 +21,9 @@
         <textarea id="comments" class="comments" placeholder="Additional comments?" maxlength="255"></textarea>
       </div>
       <div>
+        <input id="most-wanted" type="checkbox" /><label for="most-wanted">Most wanted?</label>
+      </div>
+      <div>
         <input id="unreservable" type="checkbox" /><label for="unreservable">Unreservable?</label>
       </div>
       <div class="unreservable-info">

@@ -6,7 +6,7 @@ require_once 'authenticate.php';
 // TODO Defend against unset $wishlist
 
 // Get user private gifts from db
-$stmt = "SELECT * FROM gift WHERE active=1 AND wishlist=? ORDER BY (mode = ?) DESC, id DESC";
+$stmt = "SELECT * FROM gift WHERE active=1 AND wishlist=? ORDER BY (mode = ?) DESC, priority DESC, id DESC";
 require_once '../util/db_enums.php';
 $res = Database::run_statement(Database::get_connection(), $stmt, [$wishlist->id, DbEnum\GiftMode::ExternalRegistry]);
 $gifts = $res->fetch_all(MYSQLI_ASSOC);

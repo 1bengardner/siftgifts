@@ -36,7 +36,8 @@ function handleUrlLinkInput() {
     target.style.display = "";
   });
   this.addEventListener("change", onUpdate);
-  document.getElementById("request-form").addEventListener("reset", onUpdate.bind({ value: null, }));
+  // N/A on Edit page
+  document.getElementById("request-form")?.addEventListener("reset", onUpdate.bind({ value: null, }));
 }
 const testTarget = document.getElementById("url");
 onUpdate.call(testTarget);
